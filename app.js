@@ -1,4 +1,7 @@
 const STORAGE_KEY = "demoapp-tasks";
+const MAX_NAME_LENGTH = 200;
+const MAX_DESC_LENGTH = 2000;
+const TASK_COLORS = ["green", "yellow", "red", "blue"];
 
 const form = document.getElementById("add-task-form");
 const taskListEl = document.getElementById("task-list");
@@ -9,17 +12,54 @@ const descriptionInput = document.getElementById("task-description");
 const dueDateInput = document.getElementById("task-due-date");
 const dueTimeInput = document.getElementById("task-due-time");
 
+if (!form || !taskListEl || !emptyState) {
+  console.error("Required DOM elements missing.");
+  throw new Error("App cannot start: missing DOM elements.");
+}
+
 function loadTasks() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
+    if (!raw) return [];
+    const data = JSON.parse(raw);
+    const tasks = Array.isArray(data) ? data : [];
+    let migrated = false;
+    tasks.forEach((t) => {
+      if (!t.color || !TASK_COLORS.includes(t.color)) {
+        t.color = pickRandomTaskColor();
+        migrated = true;
+      }
+    });
+    if (migrated) saveTasks(tasks);
+    return tasks;
+  } catch (e) {
+    console.error("Tasks load failed:", e);
     return [];
   }
 }
 
 function saveTasks(tasks) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  } catch (e) {
+    if (e.name === "QuotaExceededError") {
+      console.error("Storage full; tasks not saved.");
+    } else {
+      console.error("Tasks save failed:", e);
+      throw e;
+    }
+  }
+}
+
+function generateId() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
+}
+
+function pickRandomTaskColor() {
+  return TASK_COLORS[Math.floor(Math.random() * TASK_COLORS.length)];
 }
 
 function formatDue(dueDate, dueTime) {
@@ -33,11 +73,13 @@ function renderTask(task) {
   const li = document.createElement("li");
   li.className = "task-item";
   li.dataset.id = task.id;
+  li.dataset.color = task.color || pickRandomTaskColor();
 
   const checkbox = document.createElement("input");
   checkbox.type = "checkbox";
   checkbox.className = "task-checkbox";
-  checkbox.ariaLabel = `Mark "${task.name}" as complete`;
+  const safeName = String(task.name || "").replace(/"/g, "&quot;");
+  checkbox.setAttribute("aria-label", `Mark "${safeName}" as complete`);
 
   const content = document.createElement("div");
   content.className = "task-content";
@@ -89,16 +131,17 @@ function renderTasks(tasks) {
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  const name = nameInput.value.trim();
+  const name = nameInput.value.trim().slice(0, MAX_NAME_LENGTH);
   if (!name) return;
 
   const tasks = loadTasks();
   const task = {
-    id: crypto.randomUUID(),
+    id: generateId(),
     name,
-    description: descriptionInput.value.trim(),
+    description: descriptionInput.value.trim().slice(0, MAX_DESC_LENGTH),
     dueDate: dueDateInput.value || null,
     dueTime: dueTimeInput.value || null,
+    color: pickRandomTaskColor(),
   };
 
   tasks.push(task);

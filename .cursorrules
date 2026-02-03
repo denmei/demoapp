@@ -1,0 +1,44 @@
+## Automatic Documentation
+
+After making significant changes or decisions:
+1. Ask me: "Should I document this decision?"
+2. If yes, create/update the appropriate file:
+   - Architecture decision → ADR in /docs/decisions/
+   - Feature addition → CHANGELOG.md
+   - Pattern established → Update .cursorrules
+   - Project state change → Update CONTEXT.md
+
+When I say "log this decision":
+- Create an ADR with proper format
+- Update CONTEXT.md if relevant
+- Update CHANGELOG.md
+- Ask what title to use
+```
+
+---
+
+## Your Logging Workflow
+
+**During a session:**
+
+1. **Before starting:**
+```
+   "Read CONTEXT.md and recent ADRs, then help me with [task]"
+```
+
+2. **When making a decision:**
+```
+   "Log this decision: We're using Stripe for payments because..."
+```
+
+3. **When completing a feature:**
+```
+   "Update CHANGELOG.md with what we just built"
+```
+
+4. **End of session:**
+```
+   "Create a session log for today and update CONTEXT.md 
+   with current project state"
+```
+

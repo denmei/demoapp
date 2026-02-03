@@ -1,5 +1,5 @@
 :root {
-  --bg: #f8f9fa;
+  --bg: #dc2626;
   --surface: #ffffff;
   --text: #1a1a1a;
   --text-muted: #6b7280;
@@ -139,6 +139,19 @@ body {
   transition: opacity 0.2s ease;
 }
 
+.task-item[data-color="green"] {
+  background: #dcfce7;
+}
+.task-item[data-color="yellow"] {
+  background: #fef9c3;
+}
+.task-item[data-color="red"] {
+  background: #fee2e2;
+}
+.task-item[data-color="blue"] {
+  background: #dbeafe;
+}
+
 .task-item:last-child {
   border-bottom: none;
 }
@@ -186,7 +199,7 @@ body {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111113;
+    --bg: #991b1b;
     --surface: #18181b;
     --text: #fafafa;
     --text-muted: #a1a1aa;
