@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Tasks</h1>
+      <p class="subtitle">Keep it simple.</p>
+    </header>
+
+    <main class="main">
+      <form class="add-task" id="add-task-form" aria-label="Add new task">
+        <input type="text" id="task-name" placeholder="Task name" required autocomplete="off">
+        <input type="text" id="task-description" placeholder="Description (optional)" autocomplete="off">
+        <div class="add-task-datetime">
+          <input type="date" id="task-due-date" aria-label="Due date">
+          <input type="time" id="task-due-time" aria-label="Due time">
+        </div>
+        <button type="submit" class="btn btn-primary">Add task</button>
+      </form>
+
+      <section class="task-list-section" aria-label="Task list">
+        <ul class="task-list" id="task-list"></ul>
+        <p class="empty-state" id="empty-state" hidden>No tasks yet. Add one above.</p>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
